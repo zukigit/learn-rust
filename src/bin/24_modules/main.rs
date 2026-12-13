@@ -1,3 +1,10 @@
+// Modules in OTHER files.
+// `mod name;` (with a semicolon) tells Rust: "load this module from a file".
+// Rust looks for `greetings.rs` next to this file.
+mod greetings;
+// `kitchen.rs` next to this file. It has its own child in `kitchen/recipes.rs`.
+mod kitchen;
+
 // A module groups related code together.
 mod math {
     // Items are PRIVATE by default. `pub` makes them public.
@@ -109,6 +116,7 @@ mod outer {
 // `use` brings a name into scope so we can write it shorter.
 use math::geometry::square_area;
 use shop::{Account, Item, Status};
+use kitchen::Chef;
 
 fn main() {
     // Full path with `::`.
@@ -148,4 +156,13 @@ fn main() {
     println!("{}", outer::inner::crate_wide());
     println!("{}", outer::call_helper());
     // outer::inner::helper(); // ERROR: only visible inside `outer`
+
+    // Modules from other files work exactly like inline ones.
+    println!("{}", greetings::hello("Hermione"));
+    println!("{}", greetings::goodbye("Hermione"));
+    // greetings::punctuation(); // ERROR: function `punctuation` is private
+
+    let chef = Chef::new("Ron");
+    println!("{}", chef.cook());
+    println!("{}", kitchen::recipes::full_menu());
 }
