@@ -72,7 +72,7 @@ Follow them in order. Each lesson builds on the ones before it.
 | 20 | [Traits](src/bin/20_traits/README.md) ✅                   | shared behavior                |
 | 21 | [Generics](src/bin/21_generics/README.md) ✅               | `<T>`, trait bounds            |
 | 22 | [Closures](src/bin/22_closures/README.md) ✅               | `\|x\| x + 1`, `move`          |
-| 23 | [Iterators](src/bin/23_iterators/README.md)             | `map`, `filter`, `collect`     |
+| 23 | [Iterators](src/bin/23_iterators/README.md) ✅             | `map`, `filter`, `collect`     |
 | 24 | [Modules](src/bin/24_modules/README.md)                 | `mod`, `pub`, `use`            |
 
 ### Part 7 - Advanced
