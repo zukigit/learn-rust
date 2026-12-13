@@ -1,8 +1,6 @@
-// Modules in OTHER files.
-// `mod name;` (with a semicolon) tells Rust: "load this module from a file".
-// Rust looks for `greetings.rs` next to this file.
-mod greetings;
-// `kitchen.rs` next to this file. It has its own child in `kitchen/recipes.rs`.
+// A module in ANOTHER file.
+// `mod kitchen;` (with a semicolon) tells Rust: "load this module from `kitchen.rs`".
+// `kitchen` has its own child module in `kitchen/recipes.rs`.
 mod kitchen;
 
 // A module groups related code together.
@@ -158,10 +156,6 @@ fn main() {
     // outer::inner::helper(); // ERROR: only visible inside `outer`
 
     // Modules from other files work exactly like inline ones.
-    println!("{}", greetings::hello("Hermione"));
-    println!("{}", greetings::goodbye("Hermione"));
-    // greetings::punctuation(); // ERROR: function `punctuation` is private
-
     let chef = Chef::new("Ron");
     println!("{}", chef.cook());
     println!("{}", kitchen::recipes::full_menu());
