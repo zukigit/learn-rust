@@ -6,8 +6,13 @@ pub fn todays_special() -> String {
     format!("pasta with {}", super::salt())
 }
 
-pub fn full_menu() -> String {
+// `pub(super)`: visible only to the PARENT module (`kitchen`).
+pub(super) fn prep() -> &'static str {
+    "washing vegetables"
+}
+
+// `pub(crate)`: visible anywhere in this program, but not to other crates.
+pub(crate) fn menu() -> String {
     // `crate` = the root of this program (`main.rs`).
-    // So `crate::config` reaches the `config` module from anywhere.
-    format!("Welcome to {}! Today: {}", crate::config::APP_NAME, todays_special())
+    format!("Welcome to {}! Today: {}", crate::shop::NAME, todays_special())
 }

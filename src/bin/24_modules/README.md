@@ -1,16 +1,61 @@
 # 24 - Modules
 
-How to organize code into groups.
+How to organize code into groups, each in its own file.
 
 ## Key ideas
 
-- `mod name { ... }` creates a module.
+- `mod name;` (with a **semicolon**) loads the module from `name.rs`.
+- The file itself is the module, so it has no `mod name { }` wrapper.
 - Everything inside a module is **private** by default.
 - `pub` makes a function, struct, field or module **public**.
-- Use `::` to reach into a module: `math::add(2, 3)`.
-- `use` creates a shortcut: `use math::add;` then call `add(2, 3)`.
-- Modules can be **nested**: `math::geometry::square_area`.
-- For a `pub struct`, each field also needs `pub` to be public.
+- Use `::` to reach into a module: `kitchen::recipes::menu()`.
+- `use` creates a shortcut: `use kitchen::Chef;` then write `Chef::new(...)`.
+- Modules can be **nested**: a child of `kitchen` goes in the `kitchen/` folder.
+
+## This lesson's files
+
+```text
+24_modules/
+├── main.rs              mod kitchen;  mod shop;
+├── shop.rs              the `shop` module
+├── kitchen.rs           the `kitchen` module, has `pub mod recipes;`
+└── kitchen/
+    └── recipes.rs       the `kitchen::recipes` module
+```
+
+```rust
+// main.rs
+mod shop;
+
+fn main() {
+    let acc = shop::Account::new("Harry");
+}
+```
+
+```rust
+// shop.rs
+pub struct Account { ... }
+```
+
+## Where Rust looks for `mod name;`
+
+| You write | In file | Rust loads |
+|-----------|---------|------------|
+| `mod kitchen;` | `main.rs` | `kitchen.rs` (or `kitchen/mod.rs`) |
+| `pub mod recipes;` | `kitchen.rs` | `kitchen/recipes.rs` (or `kitchen/recipes/mod.rs`) |
+
+`name/mod.rs` is the older style. Both work; `name.rs` + `name/` is preferred today.
+
+## Paths between files: `crate`, `super`, `self`
+
+| Path | Means | Example |
+|------|-------|---------|
+| `crate::` | the root (`main.rs`) | `crate::shop::NAME` |
+| `super::` | the parent module | in `recipes.rs`: `super::salt()` |
+| `self::` | the current module | `self::todays_special()` |
+
+A child module can use its parent's private items (`recipes` can call
+`kitchen`'s private `salt()`).
 
 ## What can be public or private
 
@@ -22,7 +67,6 @@ How to organize code into groups.
 | `const` / `static` | private | `pub const`, `pub static` |
 | `mod` | private | `pub mod` to reach it from outside |
 | methods in `impl` | private | `pub fn` inside `impl` |
-| local variables (`let`) | - | never public or private, they only exist inside their block |
 
 ## Private struct fields
 
@@ -30,31 +74,24 @@ A private field can only be changed by the module's own code. That lets you
 protect rules, like "a balance can't go up by a negative amount".
 
 ```rust
-mod shop {
-    pub struct Account {
-        pub owner: String,
-        balance: f64,          // private
-    }
-
-    impl Account {
-        pub fn new(owner: &str) -> Account {
-            Account { owner: owner.to_string(), balance: 0.0 }
-        }
-        pub fn balance(&self) -> f64 {   // a "getter"
-            self.balance
-        }
-    }
+// shop.rs
+pub struct Account {
+    pub owner: String,
+    balance: f64,          // private
 }
+```
 
+```rust
+// main.rs
 let acc = shop::Account::new("Harry");
-println!("{}", acc.balance());   // OK
+println!("{}", acc.balance());   // OK, a public "getter" method
 // acc.balance = 100.0;          // ERROR: private field
 ```
 
 If a struct has a private field, outside code can't build it with
 `Account { ... }`. You must give it a public constructor like `new`.
 
-## More control: `pub(crate)` and `pub(super)`
+## More control: `pub(super)` and `pub(crate)`
 
 | Visibility | Who can use it |
 |------------|----------------|
@@ -62,78 +99,6 @@ If a struct has a private field, outside code can't build it with
 | `pub(super)` | the parent module |
 | `pub(crate)` | anywhere in this crate (this program or library) |
 | `pub` | everyone, including other crates |
-
-## Example
-
-```rust
-mod math {
-    pub fn add(a: i32, b: i32) -> i32 { a + b }
-    fn secret() -> i32 { 42 }   // private
-}
-
-use math::add;
-
-fn main() {
-    println!("{}", add(1, 2));
-    // math::secret();  // ERROR: private
-}
-```
-
-## Modules in other files
-
-When a file gets big, move a module into its own file.
-`mod name;` (with a **semicolon**, no `{ }`) tells Rust to load the module
-from a file.
-
-### A module in one file
-
-Write `mod greetings;` in `main.rs` and put the code in `greetings.rs` next
-to it. The file itself is the module, so it has no `mod greetings { }`
-wrapper. Call it like any other module: `greetings::hello("Harry")`.
-
-### A child module in a folder
-
-This lesson's folder:
-
-```text
-24_modules/
-├── main.rs              mod kitchen;
-├── kitchen.rs           the `kitchen` module, has `pub mod recipes;`
-└── kitchen/
-    └── recipes.rs       the `kitchen::recipes` module
-```
-
-For `kitchen::recipes`, put the child in a folder with the parent's name:
-
-```rust
-// kitchen.rs
-pub mod recipes;   // loads kitchen/recipes.rs
-```
-
-```rust
-// kitchen/recipes.rs
-pub fn todays_special() -> String { ... }
-```
-
-### Where Rust looks for `mod name;`
-
-| You write | In file | Rust loads |
-|-----------|---------|------------|
-| `mod kitchen;` | `main.rs` | `kitchen.rs` (or `kitchen/mod.rs`) |
-| `pub mod recipes;` | `kitchen.rs` | `kitchen/recipes.rs` (or `kitchen/recipes/mod.rs`) |
-
-`name/mod.rs` is the older style. Both work; `name.rs` + `name/` is preferred today.
-
-### Paths between files: `crate`, `super`, `self`
-
-| Path | Means | Example |
-|------|-------|---------|
-| `crate::` | the root (`main.rs`) | `crate::config::APP_NAME` |
-| `super::` | the parent module | in `recipes.rs`: `super::salt()` |
-| `self::` | the current module | `self::todays_special()` |
-
-Splitting into files does **not** change visibility: private items stay
-private, and a child module can still use its parent's private items.
 
 ## Run it
 
@@ -143,10 +108,8 @@ cargo run --bin 24_modules
 
 ## Try it yourself
 
-- Add a `pub fn subtract` to `math`.
-- Try to call `math::secret()` and read the error.
+- Uncomment `kitchen::salt();` in `main.rs` and read the error.
 - Uncomment `account.balance = 1_000_000.0;` and read the error.
 - Add a `withdraw` method to `Account` that refuses to go below 0.
-- Remove `pub` from `pub(super) fn helper` and see who can still call it.
 - Create `kitchen/drinks.rs` with a `pub fn tea()`, add `pub mod drinks;`
   to `kitchen.rs`, and call `kitchen::drinks::tea()` from `main`.

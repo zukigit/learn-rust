@@ -1,9 +1,5 @@
-// The `kitchen` module lives in this file.
-// It has a CHILD module `recipes`, which lives in `kitchen/recipes.rs`.
-//
-//   main.rs              -> mod kitchen;
-//   kitchen.rs           -> pub mod recipes;
-//   kitchen/recipes.rs   -> the `recipes` module
+// This file is the `kitchen` module.
+// `pub mod recipes;` loads its CHILD module from `kitchen/recipes.rs`.
 pub mod recipes;
 
 pub struct Chef {
@@ -16,13 +12,12 @@ impl Chef {
     }
 
     pub fn cook(&self) -> String {
-        // Call into the child module.
-        format!("{} cooks {}", self.name, recipes::todays_special())
+        // `prep` is `pub(super)`: we are the parent, so we can call it.
+        format!("{} is {}, then cooks {}", self.name, recipes::prep(), recipes::todays_special())
     }
 }
 
-// Private to `kitchen`, but its child `recipes` can still use it
-// (child modules can see their parent's private items).
+// Private to `kitchen`, but its child `recipes` can still use it.
 fn salt() -> &'static str {
     "a pinch of salt"
 }
