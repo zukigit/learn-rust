@@ -80,7 +80,7 @@ Follow them in order. Each lesson builds on the ones before it.
 | #  | Lesson                                                  | Topic                          |
 |----|---------------------------------------------------------|--------------------------------|
 | 25 | [Lifetimes](src/bin/25_lifetimes/README.md) ✅             | `'a`, `'static`                |
-| 26 | [Smart Pointers](src/bin/26_smart_pointers/README.md)   | `Box`, `Rc`, `RefCell`, `dyn Trait` |
+| 26 | [Smart Pointers](src/bin/26_smart_pointers/README.md) ✅   | `Box`, `Rc`, `RefCell`, `dyn Trait` |
 | 27 | [Custom Errors](src/bin/27_custom_errors/README.md)     | error enums, `From`, `Box<dyn Error>` |
 | 28 | [Shared State](src/bin/28_shared_state/README.md)       | threads, `Arc<Mutex<T>>`, channels |
 | 29 | [Stdin and Stdout](src/bin/29_stdin_stdout/README.md)   | reading lines, stderr logs     |
