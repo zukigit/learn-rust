@@ -2,6 +2,9 @@ use std::error::Error;
 use std::fmt;
 use std::num::ParseIntError;
 
+// The same lesson written with the `thiserror` and `anyhow` crates.
+mod with_crates;
+
 // In lesson 16 errors were plain `String`s.
 // Real programs use an ENUM, so the caller can tell errors apart.
 #[derive(Debug)]
@@ -78,4 +81,8 @@ fn main() {
     if let Err(e) = run() {
         println!("run failed: {}", e);
     }
+
+    println!();
+    println!("--- with thiserror + anyhow ---");
+    with_crates::demo();
 }
