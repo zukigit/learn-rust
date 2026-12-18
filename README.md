@@ -83,7 +83,7 @@ Follow them in order. Each lesson builds on the ones before it.
 | 26 | [Smart Pointers](src/bin/26_smart_pointers/README.md) ✅   | `Box`, `Rc`, `RefCell`, `dyn Trait` |
 | 27 | [Custom Errors](src/bin/27_custom_errors/README.md) ✅     | error enums, `From`, `thiserror`, `anyhow` |
 | 28 | [Shared State](src/bin/28_shared_state/README.md) ✅       | threads, `Arc<Mutex<T>>`, channels |
-| 29 | [Stdin and Stdout](src/bin/29_stdin_stdout/README.md)   | reading lines, stderr logs     |
+| 29 | [Stdin and Stdout](src/bin/29_stdin_stdout/README.md) ✅   | reading lines, stderr logs     |
 | 30 | [Serde and JSON](src/bin/30_serde_json/README.md)       | crates, `serde`, `serde_json`  |
 | 31 | [Async with Tokio](src/bin/31_async_tokio/README.md)    | `async`, `.await`, `tokio::spawn` |
 | 32 | [JSON-RPC](src/bin/32_json_rpc/README.md)               | requests, responses, notifications |
