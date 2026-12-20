@@ -88,6 +88,7 @@ Follow them in order. Each lesson builds on the ones before it.
 | 31 | [Async with Tokio](src/bin/31_async_tokio/README.md) ✅    | `async`, `.await`, `tokio::spawn` |
 | 32 | [JSON-RPC](src/bin/32_json_rpc/README.md) ✅             | requests, responses, notifications |
 | 33 | [Macros](src/bin/33_macros/README.md) ✅                 | `macro_rules!`, derive, built-ins |
+| 34 | [Unsafe](src/bin/34_unsafe/README.md) ✅                 | raw pointers, FFI, `static mut`, safe wrappers |
 
 ## Tips
 
